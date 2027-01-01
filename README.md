@@ -17,3 +17,8 @@ Installing on a phone needs the app served over HTTPS (for example, deployed to 
 - Offline: the unsent draft stays on the device. There is no sync queue, and the app needs a connection to open.
 - Restore adds missing rows only. Use an empty project for a full restore.
 - Translations are in `src/lib/i18n.ts`.
+
+## Phase 2.1: AI analysis (chat mode)
+
+Analyses are produced on request in a Claude chat (`supabase/chat_analysis.sql`) and stored in
+`observation_ai_analyses`; the original observation is never changed. No API key is needed.
