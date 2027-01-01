@@ -16,6 +16,12 @@ const ar = {
   name: "الاسم", export: "التصدير والنسخ الاحتياطي", csv: "تنزيل CSV", json: "نسخة كاملة JSON", importJson: "استرجاع من JSON",
   imported: "تم الاسترجاع", importFailed: "فشل الاسترجاع", loadSample: "تحميل بيانات تجريبية", removeSample: "حذف البيانات التجريبية",
   older: "أقدم", newer: "أحدث", failed: "تعذرت العملية",
+  analysis: "التحليل", noAnalysis: "لا يوجد تحليل بعد. اطلبه من Claude في المحادثة.", analysisPending: "التحليل قيد الإنجاز.",
+  analysisFailed: "تعذر التحليل. اطلبه من جديد.", aiWarning: "من إنتاج الذكاء الاصطناعي، راجعه قبل اعتماده", stale: "قديم: تغيرت الملاحظة بعد هذا التحليل",
+  sentiment: "الانطباع", positive: "إيجابي", neutral: "محايد", negative: "سلبي", unclear: "غير واضح", mainIssue: "المشكلة الرئيسية",
+  customerSaid: "ما قاله الزبون أو التاجر", objection: "الاعتراض", hypotheses: "فرضيات الأسباب", hypothesis: "فرضية غير مؤكدة",
+  confidence: "الثقة", verify: "للتحقق", productContext: "سياق المنتج", marketContext: "سياق السوق", fieldAction: "الإجراء الميداني المقترح",
+  evidence: "الأدلة من النص", uncertainty: "ما لا نعرفه", missingInfo: "معلومات ناقصة",
 };
 
 const fr: typeof ar = {
@@ -34,6 +40,12 @@ const fr: typeof ar = {
   name: "Nom", export: "Export et sauvegarde", csv: "Télécharger CSV", json: "Sauvegarde JSON complète", importJson: "Restaurer depuis JSON",
   imported: "Restauration terminée", importFailed: "Échec de la restauration", loadSample: "Charger des exemples", removeSample: "Supprimer les exemples",
   older: "Plus anciennes", newer: "Plus récentes", failed: "Opération impossible",
+  analysis: "Analyse", noAnalysis: "Pas encore d'analyse. Demandez-la à Claude dans la conversation.", analysisPending: "Analyse en cours.",
+  analysisFailed: "Analyse impossible. Redemandez-la.", aiWarning: "Produit par une IA, à vérifier", stale: "Ancienne : l'observation a changé depuis",
+  sentiment: "Sentiment", positive: "Positif", neutral: "Neutre", negative: "Négatif", unclear: "Incertain", mainIssue: "Problème principal",
+  customerSaid: "Propos du client ou détaillant", objection: "Objection", hypotheses: "Hypothèses de causes", hypothesis: "Hypothèse non vérifiée",
+  confidence: "Confiance", verify: "À vérifier", productContext: "Contexte produit", marketContext: "Contexte marché", fieldAction: "Action terrain proposée",
+  evidence: "Éléments tirés du texte", uncertainty: "Incertitudes", missingInfo: "Informations manquantes",
 };
 
 export type Dict = typeof ar;

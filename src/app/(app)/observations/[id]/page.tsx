@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { setDeleted } from "@/app/actions";
+import { AnalysisPanel } from "@/components/AnalysisPanel";
 import { ObservationForm } from "@/components/ObservationForm";
 import { loadRefs } from "@/lib/data";
 import { getLang } from "@/lib/lang";
@@ -11,9 +12,10 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
   const { lang, t } = await getLang();
   const id = z.guid().safeParse((await params).id);
   if (!id.success) notFound();
-  const [{ data: o }, { data: history }, refs] = await Promise.all([
+  const [{ data: o }, { data: history }, { data: analyses }, refs] = await Promise.all([
     db.from("observations").select("*").eq("id", id.data).maybeSingle(),
     db.from("observation_revisions").select("*").eq("observation_id", id.data).order("id", { ascending: false }),
+    db.from("observation_ai_analyses").select("*").eq("observation_id", id.data).order("created_at", { ascending: false }).limit(1),
     loadRefs(db),
   ]);
   if (!o) notFound();
@@ -29,6 +31,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
     <>
       {o.is_sample && <span className="badge">{t.sample}</span>}
       <ObservationForm refs={scoped} t={t} lang={lang} initial={initial} />
+      <AnalysisPanel row={analyses?.[0]} observation={o} t={t} lang={lang} />
       <form action={setDeleted.bind(null, o.id, !o.deleted_at)}>
         <button className="btn-light w-full text-red-700">{o.deleted_at ? t.restore : t.del}</button>
       </form>
